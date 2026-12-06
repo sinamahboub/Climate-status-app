@@ -37,49 +37,61 @@ function GetDayOrNight() {
     } else {
         DayOrNight = "Night";
     }
+
+    return DayOrNight;
 }
 
 /* -------------------------------------------------------------------------- */
 /*                                Weather icon                                */
 /* -------------------------------------------------------------------------- */
 
-/**
- * ! Error
- */
 function GetIcon(weMain) {
     let icon;
     switch (weMain) {
-        case "storm":
-            icon = `${weMain}.gif`;
+        case "Thunderstorm":
+            icon = "storm.gif";
             break;
 
-        case "drizzle":
-            icon = `${weMain}.gif`;
+        case "Drizzle":
+            icon = "drizzle.gif";
             break;
 
-        case "rain":
-            icon = `${weMain}.gif`;
+        case "Rain":
+            icon = "rain.gif";
             break;
 
-        case "snow":
-            icon = `${weMain}.gif`;
+        case "Snow":
+            icon = "snow.gif";
             break;
 
-        case "clear":
-            const DayOrNight = GetDayOrNight();
-            icon = `${weMain}-${DayOrNight}.gif`;
+        case "Clear":
+            icon = GetDayOrNight() === "Day" ? "sun.gif" : "night.gif";
             break;
 
         case "Clouds":
-            icon = `${weMain}.gif`;
+            icon = "Clouds.gif";
             break;
 
-        case "atmosphere":
-            icon = `${weMain}.gif`;
+        // Atmosphere group (Mist, Smoke, Haze, Dust, Fog, Sand, Ash,
+        // Squall, Tornado): no dedicated icon file, use the overcast one.
+        case "Mist":
+        case "Smoke":
+        case "Haze":
+        case "Dust":
+        case "Fog":
+        case "Sand":
+        case "Ash":
+        case "Squall":
+        case "Tornado":
+            icon = "Clouds.gif";
             break;
 
-            return icon;
+        default:
+            icon = "Clouds.gif";
+            break;
     }
+
+    return icon;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -123,9 +135,6 @@ GetLoc()
 
         // console.log(weTemp, weMain, weDes);
 
-        /**
-         * ! Error
-         */
         try {
             const iconName = GetIcon(weMain);
             icon.innerHTML = `<img src="icons/${iconName}"></img>`;
